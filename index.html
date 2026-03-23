@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachable Machine | Model Tester</title>
+  <meta name="description" content="A premium web interface for testing the Mobashir Teachable Machine model.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>AI Model Tester</h1>
+    <p class="subtitle">Experience real-time classification powered by Google Teachable Machine.</p>
+  </header>
+
+  <main>
+    <section class="webcam-section">
+      <!-- Left side: Webcam feed -->
+      <div class="card">
+        <h2 style="margin-bottom: 1.5rem; font-weight: 600;">Live Feed</h2>
+        <div class="webcam-container">
+          <div id="loader" class="loader"></div>
+          <div id="webcam-fallback-text" style="color: var(--text-secondary); text-align: center; padding: 1rem;">
+            Initializing webcam...
+          </div>
+          <div id="webcam-container"></div>
+        </div>
+        <div class="controls">
+          <button id="start-btn" class="btn">Start Monitoring</button>
+        </div>
+        <div class="status-indicator" style="margin-top: 2rem;">
+          <div id="status-dot" class="dot"></div>
+          <span id="status-text">Model Not Started</span>
+        </div>
+      </div>
+
+      <!-- Right side: Classification Results -->
+      <div class="card">
+        <h2 style="margin-bottom: 1.5rem; font-weight: 600;">Classification Results</h2>
+        <div id="results-container" class="results-container">
+          <!-- Predictions will be injected here -->
+          <div class="prediction-item" id="class- Mobashir_Human">
+            <div class="prediction-label">
+              <span>Mobashir_Human</span>
+              <span class="percentage">0%</span>
+            </div>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="prediction-item" id="class-Phone">
+            <div class="prediction-label">
+              <span>Phone</span>
+              <span class="percentage">0%</span>
+            </div>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="prediction-item" id="class-Holder_phone">
+            <div class="prediction-label">
+              <span>Holder_phone</span>
+              <span class="percentage">0%</span>
+            </div>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 3rem; background: rgba(56, 189, 248, 0.05); padding: 1rem; border-radius: 12px; border: 1px dashed rgba(56, 189, 248, 0.3);">
+          <h3 style="font-size: 0.9rem; color: var(--accent-color); margin-bottom: 0.5rem; text-transform: uppercase;">Instructions</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+            1. Allow webcam access when prompted.<br>
+            2. Click "Start Monitoring" to begin classification.<br>
+            3. Point your camera at yourself or a phone to see detection.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Teachable Machine Model Hub. Powered by TensorFlow.js</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
